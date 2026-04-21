@@ -1,0 +1,330 @@
+/* ============================================================
+   MiniLang Compiler — style.css
+   Clean, simple, academic-style UI. No animations, no tabs.
+   ============================================================ */
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── VARIABLES ── */
+:root {
+  --bg:          #f5f6f8;
+  --bg-white:    #ffffff;
+  --bg-output:   #1e1e2e;
+
+  --border:      #d0d5dd;
+  --border-focus:#4f7ef8;
+
+  --text:        #1a1d23;
+  --text-sub:    #555e70;
+  --text-muted:  #8a95a3;
+
+  --blue:        #3b69f5;
+  --blue-hover:  #2f56d8;
+  --blue-light:  #eef1fd;
+
+  --green:       #17a84c;
+  --red:         #d73a3a;
+  --orange:      #c96c00;
+  --output-text: #a8d8a0;
+  --output-err:  #ff7070;
+
+  --font:        system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-mono:   'Consolas', 'Courier New', monospace;
+  --radius:      6px;
+  --shadow:      0 1px 4px rgba(0,0,0,0.10);
+}
+
+/* ── BASE ── */
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── APP SHELL ── */
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── HEADER ── */
+.app-header {
+  padding: 32px 0 20px;
+  border-bottom: 2px solid var(--blue);
+  margin-bottom: 24px;
+}
+
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── GRAMMAR REFERENCE ── */
+.grammar {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.grammar summary {
+  padding: 11px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.grammar summary::-webkit-details-marker { display: none; }
+
+details[open] summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.grammar-body {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+
+.grammar-col {
+  flex: 1;
+  min-width: 160px;
+  padding: 0 12px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.grammar-col:last-child { border-right: none; }
+
+.grammar-col strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.grammar-col code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+/* ── EDITOR SECTION ── */
+.editor-section {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-sub);
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── EDITOR TEXTAREA ── */
+.editor {
+  display: block;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg-white);
+  border: none;
+  outline: none;
+  padding: 16px;
+  resize: vertical;
+  min-height: 200px;
+  tab-size: 2;
+  caret-color: var(--blue);
+}
+
+.editor::placeholder { color: var(--text-muted); }
+
+.editor:focus {
+  background: #fafbff;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.btn-secondary {
+  background: var(--bg-white);
+  color: var(--text-sub);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── SELECT BOX ── */
+.select-box {
+  font-family: var(--font);
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-box:hover { border-color: var(--blue); }
+
+/* ── COMPILE BUTTON ROW ── */
+.compile-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.btn-compile {
+  font-size: 0.95rem;
+  padding: 10px 32px;
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  border-radius: var(--radius);
+  letter-spacing: 0.01em;
+}
+
+.btn-compile:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+.btn-compile:active { transform: translateY(1px); }
+
+/* ── OUTPUT SECTION ── */
+.output-section {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.compile-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 99px;
+  display: none;
+}
+
+.compile-status.success {
+  display: inline-block;
+  background: #eaf7ef;
+  color: var(--green);
+  border: 1px solid #b3e6c8;
+}
+
+.compile-status.error {
+  display: inline-block;
+  background: #fdf0f0;
+  color: var(--red);
+  border: 1px solid #f5c0c0;
+}
+
+/* ── OUTPUT BOX ── */
+.output-box {
+  background: var(--bg-output);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  padding: 16px 20px;
+  min-height: 120px;
+  color: var(--output-text);
+  overflow-y: auto;
+  word-break: break-word;
+}
+
+.output-placeholder {
+  color: #555570;
+  font-style: italic;
+  font-size: 0.85em;
+}
+
+/* Output line types */
+.out-line         { display: block; }
+.out-result       { color: #a8d8a0; }
+.out-error        { color: var(--output-err); }
+.out-divider      { color: #333350; }
+.out-success-msg  { color: #7ec8e3; }
+
+/* ── FOOTER ── */
+.app-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-top: 28px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .grammar-body { flex-direction: column; }
+  .grammar-col  { border-right: none; border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .grammar-col:last-child { border-bottom: none; }
+  .editor-actions { flex-wrap: wrap; gap: 6px; }
+  .section-header { flex-wrap: wrap; gap: 6px; }
+}

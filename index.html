@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MiniLang — A simple DSL compiler for academic demonstration." />
+  <title>MiniLang Compiler</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ── HEADER ── -->
+    <header class="app-header">
+      <h1 class="app-title">MiniLang Compiler</h1>
+      <p class="app-subtitle">A simple Domain-Specific Language (DSL) demo</p>
+    </header>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="app-main">
+
+      <!-- Grammar Reference -->
+      <details class="grammar" id="grammar-details">
+        <summary>📖 Language Reference</summary>
+        <div class="grammar-body">
+          <div class="grammar-col">
+            <strong>Assignment</strong>
+            <code>x = 10</code>
+            <code>x = 5 + 3</code>
+          </div>
+          <div class="grammar-col">
+            <strong>Arithmetic</strong>
+            <code>x = a + b</code>
+            <code>x = a - b * c</code>
+          </div>
+          <div class="grammar-col">
+            <strong>Print</strong>
+            <code>PRINT x</code>
+            <code>PRINT "message"</code>
+          </div>
+          <div class="grammar-col">
+            <strong>Conditional</strong>
+            <code>IF x > 5 THEN</code>
+            <code>&nbsp;&nbsp;PRINT x</code>
+            <code>ENDIF</code>
+          </div>
+        </div>
+      </details>
+
+      <!-- Code Editor -->
+      <section class="editor-section">
+        <div class="section-header">
+          <label class="section-label" for="editor">Source Code</label>
+          <div class="editor-actions">
+            <select id="example-select" class="select-box" title="Load an example program">
+              <option value="">Load Example…</option>
+              <option value="1">Example 1 — Variable &amp; Print</option>
+              <option value="2">Example 2 — Arithmetic</option>
+              <option value="3">Example 3 — IF Condition</option>
+              <option value="4">Example 4 — Multiple Statements</option>
+            </select>
+            <button class="btn btn-secondary" id="btn-clear">Clear</button>
+          </div>
+        </div>
+
+        <textarea
+          id="editor"
+          class="editor"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="Write your MiniLang program here...&#10;&#10;Example:&#10;  x = 10&#10;  PRINT x"
+          rows="12"
+          aria-label="MiniLang source code editor"
+        ></textarea>
+      </section>
+
+      <!-- Compile Button -->
+      <div class="compile-row">
+        <button class="btn btn-compile" id="btn-compile">
+          ▶ &nbsp;Compile &amp; Run
+        </button>
+      </div>
+
+      <!-- Output -->
+      <section class="output-section" id="output-section">
+        <div class="section-header">
+          <span class="section-label">Output</span>
+          <span class="compile-status" id="compile-status"></span>
+        </div>
+        <div class="output-box" id="output-box" aria-live="polite" aria-label="Compiler output">
+          <span class="output-placeholder">Output will appear here after compilation.</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="app-footer">
+      MiniLang Compiler &nbsp;·&nbsp; Compiler Design Project
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
